@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Evangelio de Hoy</title>
+<meta name="theme-color" content="#F4EAD3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Evangelio de Hoy">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Yellowtail&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand">Evangelio <span>de Hoy</span></div>
+    <div class="racha" id="rachaTop" title="Días seguidos rezando">🔥 <b>0</b></div>
+  </header>
+
+  <!-- HOY: feed vertical -->
+  <main id="v-hoy" class="view active">
+    <div class="feed" id="feed"></div>
+  </main>
+
+  <!-- ¿QUÉ TE PASA HOY? -->
+  <main id="v-pasa" class="view">
+    <div class="pad">
+      <h1 class="script">¿Qué te pasa hoy?</h1>
+      <p class="sub">Toca lo que sientes. Te damos el Salmo para este momento.</p>
+      <div class="emos" id="emos"></div>
+      <p class="nota">Muestra de 6 de los 150 Salmos explicados.</p>
+    </div>
+  </main>
+
+  <!-- REZAR -->
+  <main id="v-rezar" class="view">
+    <div class="pad">
+      <h1 class="script">Rezar</h1>
+      <div class="lista">
+        <div class="item" data-img="img/05.jpg"><div><b>Rosario guiado</b><small>Misterios del día · cuenta a cuenta</small></div><span class="tag">Pronto</span></div>
+        <div class="item" data-img="img/04.jpg"><div><b>Novenas</b><small>30 novenas con contador de 9 días</small></div><span class="tag">Pronto</span></div>
+        <div class="item" data-img="img/06.jpg"><div><b>Volver a confesarte</b><small>Examen de conciencia guiado</small></div><span class="tag">Pronto</span></div>
+        <div class="item" data-img="img/08.jpg"><div><b>Para dormir en paz</b><small>1 minuto antes de dormir</small></div><span class="tag">Pronto</span></div>
+        <div class="item" data-img="img/02.jpg"><div><b>Santo del día</b><small>y a qué santo pedir</small></div><span class="tag">Pronto</span></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- YO -->
+  <main id="v-yo" class="view">
+    <div class="pad">
+      <h1 class="script">Tu camino</h1>
+      <div class="stats">
+        <div><b id="sRacha">0</b><small>Racha actual</small></div>
+        <div><b id="sDias">0</b><small>Días rezados</small></div>
+        <div><b id="sMin">0</b><small>Minutos con Dios</small></div>
+      </div>
+      <h2>Reto de Adviento</h2>
+      <div class="semana" id="semana"></div>
+      <h2>Tu rutina</h2>
+      <div class="rutina">
+        <div><span>07:30</span> El Salmo y el Evangelio de hoy</div>
+        <div><span>13:00</span> ¿Qué te pasa hoy?</div>
+        <div><span>22:30</span> Para dormir en paz</div>
+      </div>
+      <button class="btn ghost" id="instalar">📲 Añadir a la pantalla de inicio</button>
+      <p class="nota">Prototipo · Biblia Torres Amat (dominio público).</p>
+    </div>
+  </main>
+
+  <nav class="tabs">
+    <button data-v="hoy" class="on"><i>📖</i>Hoy</button>
+    <button data-v="pasa"><i>🕊️</i>¿Qué te pasa?</button>
+    <button data-v="rezar"><i>📿</i>Rezar</button>
+    <button data-v="yo"><i>🔥</i>Yo</button>
+  </nav>
+
+  <div class="sheet" id="sheet"><div class="sheet-in" id="sheetIn"></div></div>
+  <div class="toast" id="toast"></div>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "Evangelio de Hoy",
+  "short_name": "Evangelio",
+  "description": "El Salmo y el Evangelio de cada día, explicados en 2 minutos.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F4EAD3",
+  "theme_color": "#F4EAD3",
+  "lang": "es",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
