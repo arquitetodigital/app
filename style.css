@@ -66,6 +66,9 @@ h2{font-size:15px;text-transform:uppercase;letter-spacing:1.2px;color:var(--verd
 .semana{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
 .semana div{width:38px;height:38px;margin:auto;border-radius:50%;display:grid;place-items:center;background:var(--crema2);font-size:13px;font-weight:700;color:var(--suave)}
 .semana div.ok{background:var(--verde);color:#fff}
+.semana div{cursor:pointer}
+.semana div.hoy{box-shadow:0 0 0 2.5px var(--terra)}
+.semana div.futuro{opacity:.45}
 .rutina div{background:var(--crema2);border-radius:14px;padding:13px 14px;margin-bottom:8px;font-size:15px}
 .rutina span{font-weight:700;color:var(--terra);margin-right:10px}
 
@@ -102,3 +105,17 @@ body.oyendo .view{bottom:calc(128px + env(safe-area-inset-bottom))}
 .p-bar{background:linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)) center/100% 4px no-repeat;border-radius:2px}
 .p-bar i{display:block;height:4px;width:0;background:var(--oro);border-radius:2px}
 .p-x{flex:none;border:0;background:none;color:#fff;opacity:.6;font-size:18px;cursor:pointer;padding:6px}
+
+/* INSTALAR */
+.instalar-capa{display:inline-flex;align-items:center;gap:8px;margin-top:12px;align-self:flex-start;border:1px solid rgba(255,248,236,.55);border-radius:30px;background:rgba(20,25,30,.35);color:#FFF8EC;font:600 14px "Hanken Grotesk";padding:9px 16px 9px 12px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.instalar-capa i{font-style:normal;font-size:16px}
+body.instalada .instalar-capa,body.instalada #instalar{display:none}
+.guia-tit{font-size:22px;line-height:1.2;margin:6px 0 8px}
+.paso{display:flex;gap:12px;align-items:flex-start;background:var(--crema2);border-radius:14px;padding:13px 14px;margin-bottom:8px;font-size:16px;line-height:1.4}
+.paso .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--terra);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.paso svg{vertical-align:-5px;margin:0 2px}
+
+/* VOLVER A LA PORTADA */
+.arriba{position:absolute;right:14px;bottom:16px;z-index:15;width:56px;height:56px;border-radius:50%;border:0;background:var(--terra);color:#fff;font:700 22px/1 "Hanken Grotesk";display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 6px 18px rgba(0,0,0,.28);opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:.25s;cursor:pointer}
+.arriba small{font-size:9px;font-weight:700;letter-spacing:.3px}
+.arriba.ver{opacity:1;transform:none;pointer-events:auto}

@@ -97,8 +97,11 @@ window.DIAS = [
 
 // Áudios guiados: número do dia -> arquivo e duração. O botão "Escuchar" só aparece nos dias listados aqui.
 window.AUDIOS = {
+  1: { src: "audio/dia01.mp3", min: 4 },
+  2: { src: "audio/dia02.mp3", min: 4 },
   3: { src: "audio/dia03.mp3", min: 4 },
   4: { src: "audio/dia04.mp3", min: 4 },
+  5: { src: "audio/dia05.mp3", min: 4 },
 };
 
 // "¿Qué te pasa hoy?" · amostra de 6 dos 150 Salmos
