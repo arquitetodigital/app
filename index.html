@@ -72,6 +72,17 @@
     </div>
   </main>
 
+  <div class="player" id="player">
+    <button class="p-play" id="pPlay" aria-label="Reproducir">▶</button>
+    <div class="p-info">
+      <b id="pTit">Audio de hoy</b>
+      <div class="p-bar" id="pBar"><i id="pProg"></i></div>
+      <small><span id="pCur">0:00</span> / <span id="pDur">0:00</span></small>
+    </div>
+    <button class="p-x" id="pClose" aria-label="Cerrar">✕</button>
+    <audio id="aud" preload="none"></audio>
+  </div>
+
   <nav class="tabs">
     <button data-v="hoy" class="on"><i>📖</i>Hoy</button>
     <button data-v="pasa"><i>🕊️</i>¿Qué te pasa?</button>

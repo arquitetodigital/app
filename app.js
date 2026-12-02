@@ -26,6 +26,7 @@
       <h1>${esHoy ? "Hoy" : (antes ? "Empieza el 30" : esc(d.fecha.split(" ")[0]))}</h1>
       <p>${esc(d.fecha)} · ${esc(d.tiempo)}</p>
       <p>${esc(d.salmo.ref)} · ${esc(d.evangelio.ref)}</p>
+      ${(window.AUDIOS || {})[d.dia] ? `<button class="escuchar" data-dia="${i}"><i>▶</i>Escuchar <small>· ${AUDIOS[d.dia].min} min</small></button>` : ""}
       <div class="desliza">↑ Desliza · 2 minutos</div>
     </section>
     <section class="card texto">
@@ -83,6 +84,41 @@
     $("#semana").innerHTML = Array.from({ length: RETO.total }, (_, i) =>
       `<div class="${st.hechos.includes("d" + i) ? "ok" : ""}">${i + 1}</div>`).join("");
   }
+
+  // ---------- AUDIO GUIADO ----------
+  const aud = $("#aud");
+  let diaAud = -1;
+  const mmss = s => isFinite(s) ? Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0") : "0:00";
+  feed.addEventListener("click", e => {
+    const b = e.target.closest(".escuchar"); if (!b) return;
+    const i = +b.dataset.dia, d = DIAS[i];
+    if (diaAud !== i) {
+      diaAud = i; aud.src = AUDIOS[d.dia].src;
+      $("#pTit").textContent = "Día " + d.dia + " · " + d.evangelio.ref;
+      if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({
+        title: "Día " + d.dia + " del Reto de Adviento", artist: "Evangelio de Hoy", album: d.fecha,
+        artwork: [{ src: "icon-512.png", sizes: "512x512", type: "image/png" }] });
+    }
+    document.body.classList.add("oyendo"); aud.play().catch(() => {});
+  });
+  $("#pPlay").addEventListener("click", () => aud.paused ? aud.play().catch(() => {}) : aud.pause());
+  aud.addEventListener("play", () => $("#pPlay").textContent = "❚❚");
+  aud.addEventListener("pause", () => $("#pPlay").textContent = "▶");
+  aud.addEventListener("loadedmetadata", () => $("#pDur").textContent = mmss(aud.duration));
+  aud.addEventListener("timeupdate", () => {
+    $("#pCur").textContent = mmss(aud.currentTime);
+    $("#pProg").style.width = (aud.duration ? aud.currentTime / aud.duration * 100 : 0) + "%";
+  });
+  $("#pBar").addEventListener("click", e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    if (aud.duration) aud.currentTime = (e.clientX - r.left) / r.width * aud.duration;
+  });
+  aud.addEventListener("ended", () => {
+    const k = "d" + diaAud;
+    if (!st.hechos.includes(k)) { st.hechos.push(k); save(); }
+    marcar(); toast("¡Día completado! 🔥 Racha: " + st.hechos.length);
+  });
+  $("#pClose").addEventListener("click", () => { aud.pause(); document.body.classList.remove("oyendo"); });
 
   // ---------- ¿QUÉ TE PASA HOY? ----------
   $("#emos").innerHTML = EMOCIONES.map(e =>

@@ -95,6 +95,12 @@ window.DIAS = [
   }
 ];
 
+// Áudios guiados: número do dia -> arquivo e duração. O botão "Escuchar" só aparece nos dias listados aqui.
+window.AUDIOS = {
+  3: { src: "audio/dia03.mp3", min: 4 },
+  4: { src: "audio/dia04.mp3", min: 4 },
+};
+
 // "¿Qué te pasa hoy?" · amostra de 6 dos 150 Salmos
 window.EMOCIONES = [
   { id: "ansiedad", label: "Ansiedad", icon: "🌊", ref: "Salmo 22", img: "img/02.jpg",
